@@ -17,6 +17,8 @@ export class RenderEngine {
   readonly settings: Settings<typeof renderSchema>;
   readonly #settingUnbinders: (() => void)[] = [];
 
+  readonly container: HTMLElement; 
+
   readonly scene: THREE.Scene;
   readonly camera: THREE.PerspectiveCamera;
   readonly renderer: THREE.WebGPURenderer;
@@ -26,6 +28,7 @@ export class RenderEngine {
 
   constructor(container: HTMLElement = document.body) {
     this.settings = new Settings('settings.render', renderSchema);
+    this.container = container;
 
     // scene and camera
     this.scene = new THREE.Scene();
@@ -74,11 +77,14 @@ export class RenderEngine {
   };
 
   #resize = (): void => {
-    this.camera.aspect = window.innerWidth / window.innerHeight;
+    let width = this.container.clientWidth;
+    let height = this.container.clientHeight;
+
+    this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
 
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.setSize(width, height);
   };
 
   addFrameHandler(label: string, handler: FrameHandler): void {

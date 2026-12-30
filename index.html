@@ -6,12 +6,35 @@
     <style>
       body { 
         margin: 0; 
-        background-color: '#dce8ed'; 
+        background-color: '#dce8ed';
+        display: flex;
+        height: 100vh
+      }
+      #canvas-area {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+      }
+      #inspector-panel {
+        width: 300px;
+        background: darkslategray;
+        flex-shrink: 0
+      }
+      #script {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        background: #dce8ed;
+        cursor: pointer;
       }
     </style>
   </head>
   
   <body>
     <script type="module" src="/src/main.ts"></script>
+    <div id="canvas-area"></div>
+    <div id="inspector-panel">
+      <button id="script"> Script </button> <!--temp button loc-->
+    </div>
   </body>
 </html>

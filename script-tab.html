@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Krunker Script Editor</title>
+    <style>
+      body { 
+        margin: 0; 
+        background-color: #dce8ed;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      #script-area {
+        flex: 1;
+        min-height: 0;
+      }
+
+      #files {
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+        padding: 8px;
+        background: darkslategray;
+      }
+
+      #files button {
+        padding: 8px;
+        border: none;
+        border-radius: 4px;
+        background: #dce8ed;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  
+  <body>
+    <script type="module" src="/src/scripting/scriptPage.ts"></script>
+    <div id="files">
+        <button id="client">Client</button>
+        <button id="server">Server</button>
+        <button id="shared">Shared</button>
+        <button id="validate">Validate</button>
+    </div>
+    <div id="script-area"></div>
+  </body>
+</html>

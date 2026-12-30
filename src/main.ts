@@ -4,9 +4,21 @@ import { RenderEngine } from './render.ts';
 import { Player } from './player.ts';
 import { MapManager } from './map.ts';
 import { GizmoHelper } from './gizmo.ts';
+import { setupScriptButton } from './scripting/script.ts';
 import type { ShapeType } from './shapes.ts';
 
-const renderer = new RenderEngine();
+const canvasArea = document.getElementById("canvas-area");
+if (!canvasArea) {
+  throw new Error("Canvas Area does not exist");
+}
+const scriptButton = document.querySelector<HTMLButtonElement>("#script");
+if (!scriptButton) {
+  throw new Error("Script button does not exist");
+}
+let scriptWindow: Window | null = null;
+setupScriptButton(scriptButton, scriptWindow);
+
+const renderer = new RenderEngine(canvasArea);
 
 const player = new Player(renderer);
 player.setPosition(0, 0, 200);
